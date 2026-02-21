@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-producer
+  namespace: webapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-producer
+  template:
+    metadata:
+      labels:
+        app: order-producer
+    spec:
+      containers:
+        - name: order-producer
+          image: juzonb1r/kafka-producer
+          env:
+            - name: KAFKA_BROKER
+              value: "kafka.kafka.svc.cluster.local:9092"
+            - name: ORDERS_TOPIC
+              value: "orders"
+            - name: ORDER_PRODUCER_INTERVAL_SECONDS
+              value: "3"
